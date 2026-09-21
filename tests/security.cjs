@@ -1,0 +1,58 @@
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { createHash } = require('node:crypto');
+const root = path.resolve(__dirname, '..');
+const work = process.env.VIDEO_WALL_TEST_WORK || path.join(root, '.test-work');
+fs.mkdirSync(work, { recursive: true });
+(async () => {
+ const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
+ const source = html.match(/<script>\n([\s\S]*?)<\/script>/)[0].slice(8,-9);
+ const hash = createHash('sha256').update(source).digest('base64');
+ const headers = fs.readFileSync(path.join(root, 'site/_headers'), 'utf8');
+ assert(html.includes(`script-src 'sha256-${hash}'`));
+ assert(headers.includes(`script-src 'sha256-${hash}'`));
+ assert(!html.includes("script-src 'unsafe-inline'"));
+ const csp = headers.split('\n').find(l=>l.trim().startsWith('Content-Security-Policy:')).trim().slice('Content-Security-Policy:'.length).trim();
+ const browser = await chromium.launch({ ...(fs.existsSync('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome') ? {executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'} : {}), headless:true });
+ try {
+  const context = await browser.newContext({viewport:{width:1280,height:900}});
+  const page = await context.newPage();
+  // Serve the exact candidate and its response CSP without exposing a network server.
+  await page.route('https://loopcell.test/**', r => r.fulfill({status:200,contentType:'text/html',headers:{'Content-Security-Policy':csp},body:html}));
+  await page.goto('https://loopcell.test/');
+  await page.locator('#demoBtn').click();
+  await page.waitForFunction(()=>document.querySelectorAll('video').length===4&&Array.from(document.querySelectorAll('video')).every(v=>v.readyState>=2&&!v.paused));
+  await page.evaluate(()=>{const s=document.createElement('script');s.textContent='window.__unexpectedScriptRan = true';document.body.append(s);const b=document.createElement('button');b.id='injected-button';b.setAttribute('onclick','window.__unexpectedHandlerRan = true');document.body.append(b);b.click();b.remove();s.remove();});
+  assert.equal(await page.evaluate(()=>window.__unexpectedScriptRan),undefined);
+  assert.equal(await page.evaluate(()=>window.__unexpectedHandlerRan),undefined);
+  const png = await page.locator('link[rel=icon][type="image/png"]').getAttribute('href');
+  assert(png.startsWith('data:image/png;base64,'));
+  const svg = decodeURIComponent((await page.locator('link[rel=icon][type="image/svg+xml"]').getAttribute('href')).split(',')[1]);
+  assert.equal((svg.match(/width="10"/g)||[]).length,4);
+  assert(svg.includes('opacity=".55"')&&svg.includes('opacity=".3"')&&svg.includes('#efb457'));
+  fs.writeFileSync(path.join(work,'favicon.png'),Buffer.from(png.split(',')[1],'base64'));
+  assert.equal(await page.locator('#helpBtn').textContent(),'About & FAQ');
+  await page.locator('#helpBtn').click();
+  assert(await page.locator('#help').isVisible());
+  assert((await page.locator('#help').textContent()).includes('network-error reports'));
+  assert((await page.locator('#help h2').textContent()).includes('Loopcell'));
+  await page.screenshot({path:path.join(work,'about-desktop.png')});
+  await page.keyboard.press('Escape');assert(!(await page.locator('#help').isVisible()));
+  await page.setViewportSize({width:390,height:844});await page.locator('#helpBtn').click();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert(await page.evaluate(()=>{const d=document.querySelector('#help'),h=document.querySelector('#helpTitle');return d.scrollTop===0 && h.getBoundingClientRect().top>=d.getBoundingClientRect().top && document.activeElement===h;}));
+  await page.screenshot({path:path.join(work,'about-mobile.png')});
+  await page.locator('#closeHelp').click();await page.locator('#clearBtn').click();
+  const data=JSON.parse(html.match(/<script id="sample-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+  const evil='<img src=x onerror=window.__filenameRan=true>.mp4';
+  await page.locator('#filesInput').setInputFiles({name:evil,mimeType:'video/mp4',buffer:Buffer.from(data[0].data,'base64')});
+  await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2);
+  assert.equal(await page.locator('.file-name').first().textContent(),evil);
+  assert.equal(await page.locator('.file-name img').count(),0);
+  assert.equal(await page.evaluate(()=>window.__filenameRan),undefined);
+  fs.writeFileSync(path.join(work,'security-results.json'),JSON.stringify({status:'pass',scriptHash:hash,checks:['Exact response/meta script hashes','Bundled playback under response CSP','Injected inline script blocked','Injected HTML handler blocked','Four-cell SVG and PNG favicon','About & FAQ desktop/mobile and Escape','Filename HTML injection rendered as text']},null,2));
+  console.log('PASS security policy, favicon, help panel, mobile layout and filename injection checks');
+ } finally {await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
