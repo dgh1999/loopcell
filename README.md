@@ -12,8 +12,8 @@ Loopcell is a private, self-contained video wall for local clips. Open `index.ht
 - Local storage contains only row and column preferences. No filenames, footage, favourites or history are persisted. Clear wall releases media resources and clears filename displays.
 - Four original procedural sample clips, embedded in the HTML; no separate sample downloads.
 
-## Prepared update — awaiting publication approval
-The local candidate adds a matching four-cell favicon, renames the existing help button to **About & FAQ**, clarifies hosting privacy, and restricts scripts to the reviewed app script. No separate FAQ page is added. See `SECURITY-AUDIT.md` and `UPDATE-REVIEW.md`. The live-release checks below describe the initial deployment, not this unpublished candidate.
+## Published security and interface update
+The approved update is now live and adds a matching four-cell favicon, renames the existing help button to **About & FAQ**, clarifies hosting privacy, and restricts scripts to the reviewed app script. No separate FAQ page is added. See `SECURITY-AUDIT.md` and `UPDATE-REVIEW.md`. Final live verification is recorded in TEST-REPORT.md; the initial deployment record is retained below.
 
 ## Status
 Live at [loopcell.app](https://loopcell.app), with [loopcell.pages.dev](https://loopcell.pages.dev) as the Cloudflare Pages address. The private source repository is [dgh1999/loopcell](https://github.com/dgh1999/loopcell).

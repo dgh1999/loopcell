@@ -25,4 +25,12 @@ The current live release remains available through Cloudflare's deployment histo
 ## Candidate identity
 HTML SHA-256: `5d4bc7c92209f3e6675f2c6ba34d796c4c7e09644ff2bf3fc9536b29aa7cc6ef`
 
-Publication has not yet occurred.
+Publication completed; see the verification record below.
+
+## Publication verification — 21 September 2026
+
+Published with the user's explicit approval. Cloudflare production deployment `7bdd0df3-f663-421c-a50c-9e8f571a0feb` succeeded, created at `2026-09-21T15:14:05.171718Z`. Only index.html and _headers were deployed.
+
+Both https://loopcell.app and https://loopcell.pages.dev returned the exact approved 242,841-byte HTML with SHA-256 `5d4bc7c92209f3e6675f2c6ba34d796c4c7e09644ff2bf3fc9536b29aa7cc6ef`. The response script policy matches the approved hash and blocks script attributes. Embedded PNG/SVG favicons and About & FAQ are present. Audit and build-script URL probes returned the app fallback rather than private contents.
+
+Live Chrome acceptance checks passed: all four sample videos ready and playing without media errors, Pause all and resume, About & FAQ opening at its named heading, and Got it closing the panel. The live panel was visually inspected. These checks use generated samples, not personal media; previous physical-device and account-audit limitations remain.
