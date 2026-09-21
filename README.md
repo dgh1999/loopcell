@@ -1,4 +1,4 @@
-# Loopcell — initial release candidate
+# Loopcell
 
 Loopcell is a private, self-contained video wall for local clips. Open `index.html`, choose a folder or files, or try the bundled sample wall. No installation, account, upload or external runtime dependencies.
 
@@ -13,9 +13,11 @@ Loopcell is a private, self-contained video wall for local clips. Open `index.ht
 - Four original procedural sample clips, embedded in the HTML; no sample downloads.
 
 ## Status
-Selected name: **Loopcell**. Selected domain: **loopcell.app**; registration and deployment are handled separately and this package does not claim domain ownership.
+Live at [loopcell.app](https://loopcell.app), with [loopcell.pages.dev](https://loopcell.pages.dev) as the Cloudflare Pages address. The private source repository is [dgh1999/loopcell](https://github.com/dgh1999/loopcell).
 
-Locally prepared and tested; **not published**. Repository should remain private. No remote repository, account or domain is created by this package. Publicly hosting a browser app necessarily delivers its HTML/JavaScript to visitors even if the GitHub repository is private.
+The first public release was uploaded manually through the Cloudflare dashboard using Pages Direct Upload. There is **no automatic Git deployment integration**: committing or pushing to GitHub does not update the live site. Public hosting delivers the app's HTML and JavaScript to visitors even though the repository remains private.
+
+The domain registration recorded during setup expires on **21 September 2027**. **Automatic renewal is disabled**; review renewal ahead of expiry. Public HTTP checks on 21 September 2026 confirmed that both hosts serve the exact tested local HTML and configured security headers. See `TEST-REPORT.md` for scope and limitations.
 
 ## Files
 - `index.html`: standalone app and editable source.

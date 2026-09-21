@@ -1,11 +1,11 @@
 # Loopcell: initial launch plan
 
-Status: local release candidate built and validated on 21 September 2026. The chosen name is Loopcell and selected domain is loopcell.app. Account setup, domain purchase and deployment are tracked separately; payment requires final exact-price approval.
+Status: Loopcell is live at https://loopcell.app and https://loopcell.pages.dev as of 21 September 2026. The private repository is https://github.com/dgh1999/loopcell. The first release used Cloudflare Pages Direct Upload through the dashboard; automatic Git deployment is not configured. The purchased domain expires on 21 September 2027 and automatic renewal is disabled.
 
 ## Purpose
 A free, hosted, private video wall: open a link, choose local clips and start watching. Prioritise dependable playback, minimal setup and an uncluttered interface. Treat this as a potential small product; demand and willingness to pay remain unproven.
 
-## Phase 1 — launch-ready core (current work)
+## Phase 1 — launch-ready core (completed for first release)
 - Preserve the supplied prototype as a reference; build a self-contained browser app with no external runtime dependencies, uploads, accounts, ads or analytics.
 - Fix duplicate scheduling, unsupported-media recovery, global state, resource cleanup and accessible controls.
 - Provide sample content, file/folder selection, file drag-and-drop, responsive grid, pause, mute/solo, shuffle, next, pin and expand.
@@ -14,12 +14,13 @@ A free, hosted, private video wall: open a link, choose local clips and start wa
 - Prepare source, privacy/help text, deployment instructions and release notes; retain the public-licence decision for later.
 - Validate scheduler and state regressions, bad-file recovery, responsive layout, keyboard operation and actual local playback where tooling permits. Record exact test coverage and limits.
 
-## Phase 2 — review and publication
-- Use the chosen Loopcell name and loopcell.app domain; confirm copyright attribution and hosting/account destination.
-- Present the exact release and GitHub/public-site publication scope for fresh approval. No uploads, public repositories, domain purchases, account changes or announcements before that approval.
-- Confirmed preparation route: private repository for now and Cloudflare static hosting. MIT remains a possible later public-release licence, not applied to this private preparation package. Buy one reasonably priced custom domain only after exact price approval; provisional annual allowance GBP 10–20.
-- Check repository contents and demo licensing before release; deployment contains only app assets, not internal plans or user files.
-- Verify the live site after the approved deployment, including loading clips and no unwanted external requests.
+## Phase 2 — publication (first deployment completed)
+- Selected Loopcell and registered loopcell.app. Keep the repository private.
+- Published only app assets to Cloudflare Pages using manual Direct Upload. No internal plans or personal media are included in the public payload.
+- Verified public HTTPS responses, exact app identity, security headers, embedded samples and absence of private-document responses.
+- Keep GitHub source updates and manual website deployments separate. Future public changes should be reviewed and published only within the user's authorised scope.
+- MIT remains a possible later public-source licence; no public open-source grant has been applied.
+- Review domain renewal before 21 September 2027 because automatic renewal is disabled.
 
 ## Phase 3 — first users
 - Create a short demonstration with generated sample clips, and prepare channel-specific launch drafts.
@@ -33,8 +34,8 @@ Prioritise favourites and portable shortlists if requested; test comparison and 
 ## Operating assumptions
 Static hosting can be free; local playback creates no video-processing bill. Reserve 2–4 maintenance hours/month once stable, and 2–3 hours/week for initial distribution. Launch without advertising or paid acquisition. Open source helps inspectability and credibility but does not guarantee traffic or contributions.
 
-## Open decisions
-Confirmed: polished free wall, original sample demo, pin/expand/skip and remembered layout; no favourites or shortlist export in this release. Repository stays private. The user selected Loopcell and loopcell.app. Hosting account details, domain registration and publication are handled separately from this local package.
+## Current scope and remaining decisions
+Confirmed: polished free wall, original sample demo, pin/expand/skip and remembered layout; no favourites or shortlist export in this release. The repository is private and the app is publicly hosted. Future feature expansion, any public-source licence, analytics, promotion and renewal arrangements remain separate decisions.
 
 ## Naming decision
-The user selected **Loopcell** and **loopcell.app**. This is a naming decision, not confirmation of domain ownership or trademark clearance. Existing local release paths and the layout-storage key remain unchanged for compatibility.
+The user selected **Loopcell** and purchased **loopcell.app**. No trademark clearance is claimed. Existing local release paths and the layout-storage key remain unchanged for compatibility.
