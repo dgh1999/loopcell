@@ -4,7 +4,9 @@
   "private": true,
   "description": "Loopcell: a private, local video wall with no uploads",
   "scripts": {
-    "test": "node tests/smoke.cjs"
+    "test": "node tests/smoke.cjs",
+    "prepare:site": "node scripts/prepare-site.cjs",
+    "test:security": "node tests/security.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

@@ -79,6 +79,19 @@ The main deployment check separately used Chrome at https://loopcell.app:
 
 The Cloudflare account check recorded production deployment `41023080-bea5-4cc2-a0bb-2e63f413d5fb` as successful, created `2026-09-21T14:53:25.59374Z`. The project recorded `web_analytics: null` and `source: null`, consistent with no configured Pages analytics or Git source integration. These account and browser checks are distinct from the independent HTTP check above.
 
-## Release identity
+## Initial deployed release identity
 
 HTML SHA-256: `72d103ada2de6f801c9b9e362218a6fd597d65c6518b011b88f53b143fe39a2f`
+
+## Prepared update — 21 September 2026, not published
+
+- All 13 Chrome regression checks passed on the favicon, renamed panel and script-hash candidate. The subsequent changes only clarified hosting wording and added a labelled, focusable heading; playback JavaScript is unchanged.
+- Seven additional security/interface checks passed on the final candidate: exact response/meta script hashes; bundled playback under response CSP; injected inline script blocked; injected HTML handler blocked; four-cell SVG/PNG favicon; desktop/mobile About & FAQ panel, top-of-panel opening and Escape; HTML-like filename displayed as plain text.
+- Final-candidate Firefox 153, WebKit 26.5 and Chrome 153 touch smoke checks passed, including help-panel initial focus and top scroll position.
+- Desktop and mobile panel screenshots and the 32px favicon were inspected. A mobile auto-focus issue was corrected so the panel starts at its heading.
+- Tests intercept a synthetic HTTPS origin with the candidate's exact response CSP. Local zero-request tests describe application requests and do not imply that live hosting emits no diagnostics: Cloudflare supplies NEL reporting headers.
+- The independent audit found no personal identifiers, credentials or owner-system backdoor in the initial live source. Candidate verification is recorded in SECURITY-AUDIT.md.
+
+Final candidate HTML SHA-256: `5d4bc7c92209f3e6675f2c6ba34d796c4c7e09644ff2bf3fc9536b29aa7cc6ef`
+
+Live post-deployment checks remain pending publication approval.

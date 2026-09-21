@@ -13,12 +13,12 @@
 ## Public payload
 Only `site/index.html` and `site/_headers` are uploaded to the public site. The HTML contains code, styling and four generated samples. Private project plans, business notes, local file paths, package metadata and test source are not part of the public payload.
 
-Public HTTPS checks confirmed both hosts serve the exact local app. Probing `/README.md`, `/DEPLOYMENT.md`, `/LAUNCH-PLAN.md`, `/TEST-REPORT.md`, `/package.json` and `/tests/smoke.cjs` returned the app HTML through fallback routing, not the requested private documents. A 200 response on an unknown path therefore does not mean that file is exposed.
+Initial-release HTTPS checks confirmed both hosts served the exact initial app. Probing `/README.md`, `/DEPLOYMENT.md`, `/LAUNCH-PLAN.md`, `/TEST-REPORT.md`, `/package.json` and `/tests/smoke.cjs` returned the app HTML through fallback routing, not the requested private documents. A 200 response on an unknown path therefore does not mean that file is exposed.
 
 ## Updating the live site
 1. Make and review the intended local changes, then run the relevant tests.
-2. Keep the standalone `index.html` and `site/index.html` identical. Preserve `site/_headers`.
-3. Update the private repository separately; do not include personal media, credentials, local fixtures or unrelated workspace files.
+2. Run `npm run prepare:site`. This calculates the executable script hash, updates the HTML policy, copies the source to `site/index.html`, and writes `site/_headers`. Editing JavaScript without refreshing the hash will block playback. Run `npm test` and `npm run test:security`.
+3. Obtain explicit approval for the exact repository update before uploading. Update the private repository separately; do not include personal media, credentials, local fixtures or unrelated workspace files.
 4. Prepare an archive containing only `index.html` and `_headers` at its root. Review the exact public change and obtain any required publication approval.
 5. Upload that public payload as a new deployment in the existing Cloudflare Pages project. A GitHub commit alone does not deploy it.
 6. Verify both public addresses, deployed HTML identity, sample playback, controls and security headers. Check the live browser for unwanted external requests.
@@ -26,7 +26,7 @@ Public HTTPS checks confirmed both hosts serve the exact local app. Probing `/RE
 
 The app is static and needs no framework build, Functions, storage bucket or backend API. Keep Cloudflare Web Analytics and other script injection disabled; the app deliberately blocks outbound connections and remote scripts. Do not enable new analytics or account features without the user's approval.
 
-## Verified response headers
+## Initial-release response headers
 - Content-Security-Policy restricts default sources, outbound connections, fonts, objects, base URLs, form actions and framing. Only the app's inline scripts/styles and blob/data media are permitted.
 - Referrer-Policy: `no-referrer`
 - X-Content-Type-Options: `nosniff`
@@ -34,3 +34,6 @@ The app is static and needs no framework build, Functions, storage bucket or bac
 
 ## Promotion
 A public site is now available; community announcements have not been authorised by this deployment record. Sending or posting an announcement still needs review of exact text, destination and time, followed by explicit delivery approval.
+
+## Prepared security and interface update
+The local candidate has not been uploaded or deployed. Its policy allows only the SHA-256 hash of the reviewed application script and explicitly blocks inline HTML event handlers. Inline styles remain allowed for the current layout. Embedded PNG/SVG favicons need no extra public files. Cloudflare NEL hosting diagnostics are disclosed separately from local video handling. `UPDATE-REVIEW.md` identifies the exact candidate and approval scope.
