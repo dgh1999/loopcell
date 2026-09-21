@@ -1,0 +1,12 @@
+{
+  "name": "loopcell-private",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Loopcell: a private, local video wall with no uploads",
+  "scripts": {
+    "test": "node tests/smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
