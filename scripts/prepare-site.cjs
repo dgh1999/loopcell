@@ -15,5 +15,5 @@ html = html.replace(meta, `<meta http-equiv="Content-Security-Policy" content="$
 fs.writeFileSync(path.join(root, 'index.html'), html);
 fs.mkdirSync(path.join(root, 'site'), { recursive: true });
 fs.writeFileSync(path.join(root, 'site', 'index.html'), html);
-fs.writeFileSync(path.join(root, 'site', '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: ${policy}; frame-ancestors 'none'\n`);
+fs.writeFileSync(path.join(root, 'site', '_headers'), `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: ${policy}; frame-ancestors 'none'\n\n# Keep the Cloudflare Pages address out of search results; loopcell.app is the public host.\nhttps://:project.pages.dev/*\n  X-Robots-Tag: noindex\n`);
 console.log('Prepared site with script SHA-256: ' + scriptHash);
