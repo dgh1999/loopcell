@@ -1,5 +1,19 @@
+# Dependencies
 node_modules/
+
+# Test output
 .test-work/
-.DS_Store
+test-results/
+playwright-report/
+
+# Environment
 .env
 .env.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log

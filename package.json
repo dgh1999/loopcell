@@ -1,8 +1,8 @@
 {
-  "name": "loopcell-private",
+  "name": "loopcell",
   "version": "0.1.0",
   "private": true,
-  "description": "Loopcell: a private, local video wall with no uploads",
+  "description": "A browser-based video wall for local clips. No uploads.",
   "scripts": {
     "test": "node tests/smoke.cjs",
     "prepare:site": "node scripts/prepare-site.cjs",
@@ -10,5 +10,6 @@
   },
   "devDependencies": {
     "playwright": "1.62.1"
-  }
+  },
+  "license": "MIT"
 }
